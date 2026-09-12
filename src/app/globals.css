@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --foreground: #1a1a1a;
+  --muted: #5e5e5e;
+  --border: #e6e2d9;
+  --primary: #0f766e;
+  --primary-contrast: #ffffff;
+  --danger: #b83232;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.ui-page {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.ui-surface {
+  background: var(--surface);
+}
+
+.ui-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+}
+
+.ui-border {
+  border-color: var(--border);
+}
+
+.ui-muted {
+  color: var(--muted);
+}
+
+.ui-input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+}
+
+.ui-btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-radius: 9999px;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ui-btn-primary:hover {
+  filter: brightness(0.94);
+}
+
+.ui-btn-secondary {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ui-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

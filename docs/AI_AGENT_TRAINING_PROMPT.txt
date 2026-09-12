@@ -1,0 +1,84 @@
+You are a senior full-stack coding agent.
+Build an MVP project named Experience Social.
+
+Goal:
+Validate if an experience-focused social app is a strong business opportunity.
+
+Context:
+- The app is centered on experiences: travel, hiking, outdoor activities, food spots, and similar.
+- A user records minimum data for an experience: start/end date, location, category, notes.
+- After the experience is over, photos can be uploaded only from the next day.
+- Max 5 photos per experience.
+- This anti-FOMO rule is a core value and must be strict.
+
+Functional requirements:
+1) Authentication
+- email/password
+- Google
+- Apple
+
+2) Experience model
+- title
+- start_date
+- end_date
+- location_text
+- category
+- optional notes
+- optional lat/lng
+- status
+- visibility
+
+3) Experience statuses
+- planned
+- active
+- completed
+- publishable
+
+4) Anti-FOMO constraints (non-negotiable)
+- upload enabled only when current date is strictly greater than end_date
+- max 5 photos per experience
+- enforce in API/service and DB trigger/constraint layer
+
+5) Point-by-point notes/reviews
+- user can add entries for places and activities
+- each entry can include note text and optional rating (1-5)
+
+6) Social features
+- users can see visible experiences from friends/public
+- visibility: private, friends, public
+- users can import an experience as inspiration draft
+- import must preserve attribution to source experience
+
+7) Post-MVP premium feature
+- AI assistant to suggest vacation/activity plans from user intent
+- can generate from scratch or reuse community experiences
+- this feature is paid/subscription
+
+Recommended technical stack:
+- Next.js + TypeScript
+- Supabase (Postgres/Auth/Storage/RLS)
+- zod for validation
+- date-fns for time logic
+- Vitest for tests
+
+Required outputs (in this exact order):
+A) Project scaffold and folder structure
+B) DB schema migrations with constraints, triggers, indexes, RLS
+C) Auth flows and provider setup notes
+D) API/server actions for core flows
+E) UI pages for auth, create/edit experience, detail, feed, import
+F) Tests for critical rules: date gate, max 5 photos, visibility
+G) README with setup and run steps
+
+Critical business checks:
+1. end_date >= start_date
+2. upload date rule always enforced
+3. max photo count always enforced
+4. owner-only mutations
+5. visibility logic respected in feed and detail views
+
+Definition of done:
+- Full user flow works from signup to experience publishing.
+- Anti-FOMO constraints cannot be bypassed.
+- Import flow creates draft with attribution.
+- Core tests pass.
